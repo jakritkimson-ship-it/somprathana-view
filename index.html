@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>สรุปยอด</title>
+<link rel="icon" href="icons/icon48.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="lock" id="lock">
+  <form class="card lock-card" id="unlock">
+    <h1>สรุปยอด</h1>
+    <p class="sub" id="lockMsg">กำลังโหลดข้อมูล…</p>
+    <label class="lock-field" for="pw">รหัสสำหรับเปิดดู</label>
+    <input type="password" id="pw" autocomplete="current-password" required disabled>
+    <label class="lock-remember"><input type="checkbox" id="remember"> จำรหัสไว้ในเครื่องนี้ (ติ๊กเฉพาะเครื่องของคุณเอง)</label>
+    <button type="submit" class="btn primary" id="open" disabled>เปิดดู</button>
+    <p class="lock-err" id="lockErr" role="alert"></p>
+    <button type="button" class="link-btn" id="retry" hidden>ลองโหลดใหม่</button>
+  </form>
+</main>
+<div id="mount" hidden></div>
+<script type="module" src="src/view.js"></script>
+</body>
+</html>

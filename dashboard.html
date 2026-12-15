@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุปยอด สมปรารถนา</title>
+<link rel="icon" href="icons/icon48.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1>สรุปยอด สมปรารถนา</h1>
+      <p class="sub">คาร์แคร์ (F6) + ตรอ. (แต้มต่อ) · ยอดขาย ต้นทุน กำไร/ขาดทุน · เงินจริงจากแอปการเงิน</p>
+    </div>
+    <a class="btn shop-only" href="settings.html" target="_blank" rel="noopener">ค่าใช้จ่าย &amp; ตั้งค่า</a>
+  </header>
+
+  <section class="status" id="status" aria-live="polite"></section>
+
+  <nav class="filters" aria-label="ช่วงวันที่">
+    <div class="presets" role="radiogroup" aria-label="เลือกช่วงวันที่">
+      <button type="button" role="radio" data-preset="today">วันนี้</button>
+      <button type="button" role="radio" data-preset="yesterday">เมื่อวาน</button>
+      <button type="button" role="radio" data-preset="last7">7 วันล่าสุด</button>
+      <button type="button" role="radio" data-preset="thisMonth">เดือนนี้</button>
+      <button type="button" role="radio" data-preset="lastMonth">เดือนที่แล้ว</button>
+      <button type="button" role="radio" data-preset="thisYear">ปีนี้</button>
+    </div>
+    <form class="custom shop-only" id="customRange">
+      <label>จาก <input type="date" id="from" required></label>
+      <label>ถึง <input type="date" id="to" required></label>
+      <button type="submit" class="btn">ดู</button>
+    </form>
+    <button type="button" class="btn" id="refresh">ดึงข้อมูลใหม่</button>
+  </nav>
+
+  <p class="range-line"><strong id="rangeLabel"></strong> <span id="updated"></span> <span id="progress" class="progress"></span></p>
+  <div id="notices"></div>
+
+  <main id="main">
+    <section class="kpis">
+      <div class="card hero" id="hero">
+        <p class="label">กำไร/ขาดทุนสุทธิ</p>
+        <p class="hero-value" id="heroValue">–</p>
+        <p class="hero-sub" id="heroSub"></p>
+      </div>
+      <div class="tiles">
+        <div class="card tile"><p class="label">ยอดขายรวม</p><p class="value" id="tSales">–</p><p class="tile-sub" id="tSalesSub"></p></div>
+        <div class="card tile"><p class="label">ต้นทุน</p><p class="value" id="tCost">–</p><p class="tile-sub" id="tCostSub"></p></div>
+        <div class="card tile"><p class="label">กำไรขั้นต้น</p><p class="value" id="tGross">–</p><p class="tile-sub" id="tGrossSub"></p></div>
+        <div class="card tile"><p class="label">ค่าใช้จ่าย</p><p class="value" id="tExp">–</p><p class="tile-sub" id="tExpSub"></p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>แยกตามธุรกิจ</h2>
+      <div class="table-wrap"><table class="data" id="bizTable"></table></div>
+      <p class="note" id="bizNote"></p>
+    </section>
+
+    <section class="card" id="cashCard">
+      <div class="card-head">
+        <h2>เงินจริงของร้าน</h2>
+        <div class="row-actions shop-only">
+          <a class="link-btn" href="settings.html#finance" target="_blank" rel="noopener">เลือกบัญชีของร้าน</a>
+          <button type="button" class="btn" id="closeDay">ปิดยอดวันนี้</button>
+        </div>
+      </div>
+      <p class="sub" id="cashSub"></p>
+      <div id="cash"></div>
+      <p class="note" id="cashNote"></p>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>รายได้ของ ตรอ. แยกบริการ</h2>
+        <p class="sub" id="servicesSub"></p>
+        <div id="services"></div>
+      </section>
+      <section class="card">
+        <h2>ค่าใช้จ่ายในช่วงนี้</h2>
+        <p class="sub">ค่าใช้จ่ายรายเดือนคิดตามจำนวนวันในช่วงที่เลือก</p>
+        <div id="expenses"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>12 เดือนล่าสุด</h2>
+        <button type="button" class="link-btn" id="trendToggle">ดูเป็นตาราง</button>
+      </div>
+      <div class="legend" id="trendLegend"></div>
+      <div class="chart" id="trend"></div>
+      <div class="table-wrap" id="trendTableWrap" hidden><table class="data" id="trendTable"></table></div>
+      <p class="note" id="trendNote"></p>
+    </section>
+
+    <section class="card shop-only">
+      <div class="card-head">
+        <h2>รถที่ใช้ทั้งคาร์แคร์และ ตรอ.</h2>
+        <button type="button" class="btn" id="findCars">ค้นหาในช่วงที่เลือก</button>
+      </div>
+      <p class="sub">เทียบทะเบียนรถในใบงาน F6 กับบิลของแต้มต่อ (ดูได้ไม่เกิน 62 วันต่อครั้ง)</p>
+      <div id="cars"></div>
+    </section>
+
+    <section class="card how">
+      <h2>ตัวเลขคิดอย่างไร</h2>
+      <ul>
+        <li><b>ยอดขาย</b> = ยอดขายในใบงาน F6 + เงินที่รับเข้าทั้งหมดของ ตรอ. (รวมภาษีรถ เบี้ย พ.ร.บ. และเบี้ยประกันที่รับมา)</li>
+        <li><b>ต้นทุน</b> = ต้นทุนอะไหล่ของคาร์แคร์ + เงินที่ ตรอ. รับไว้แทนแล้วต้องส่งต่อ (ภาษีรถ ค่าปรับ เบี้ย พ.ร.บ. เบี้ยประกัน หลังหักค่าคอม)</li>
+        <li><b>กำไรขั้นต้น ตรอ.</b> ของสาขาที่ใช้งานอยู่ในแต้มต่อ ใช้ "รายงานกำไร" ของแต้มต่อตรงๆ ส่วนสาขาอื่นประมาณจากค่าบริการ (ไม่รวมค่าคอม พ.ร.บ./ประกัน)</li>
+        <li><b>ค่าใช้จ่าย</b> = ค่าใช้จ่ายรายเดือนที่กรอกในหน้า "ค่าใช้จ่าย &amp; ตั้งค่า" + ค่าใช้จ่ายที่บันทึกไว้ในแต้มต่อ</li>
+        <li><b>เงินจริงของร้าน</b> = ยอดเงินสดและบัญชีของร้านตอนปิดวันจากแอปการเงิน (บัญชีที่ไม่ได้กรอกวันนั้นใช้ยอดล่าสุด) เงินเพิ่ม/ลดเทียบกับยอดปิดวันก่อนเริ่มช่วง</li>
+        <li><b>ส่วนต่าง</b> = กำไรสุทธิตามระบบ − เงินที่เพิ่มจริง เทียบได้เมื่อมียอดปิดครบตั้งแต่วันก่อนเริ่มช่วงถึงวันสุดท้ายของช่วง</li>
+        <li class="shop-only">เดือนที่จบไปแล้วจะจำไว้ในเครื่องนี้ ครั้งต่อไปจะเปิดเร็วขึ้น ถ้าแก้ข้อมูลย้อนหลังในระบบ ให้ล้างข้อมูลที่จำไว้ในหน้าตั้งค่า</li>
+      </ul>
+    </section>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
